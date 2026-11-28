@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video editing</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #e9eff6;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #333;
+    }
+
+    .container {
+      background-color: #ffffff;
+      max-width: 900px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 50px 45px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .header h1 {
+      color: #1e3a5f;
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    .underline {
+      width: 50px;
+      height: 4px;
+      background-color: #2563eb;
+      margin: 14px auto 0;
+      border-radius: 2px;
+    }
+
+    .card-row {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 45px;
+    }
+
+    .card-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .video-box {
+      flex: 1;
+      background-color: #f1f5f9;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .text-box {
+      flex: 1.2;
+    }
+
+    .text-box h2 {
+      font-size: 18px;
+      color: #111827;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .text-box p {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #4b5563;
+    }
+
+    /* Responsif untuk layar HP */
+    @media (max-width: 768px) {
+      .container {
+        padding: 30px 20px;
+      }
+      .card-row {
+        flex-direction: column;
+        gap: 20px;
+      }
+      .video-box, .text-box {
+        width: 100%;
+      }
+    }
+       /* ANIMASI TOMBOL INTERAKTIF (HOVER EFFECT) */
+        .btn-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            padding: 14px 32px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .btn-home .icon {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-home:hover .icon {
+            transform: translateX(-4px);
+        }
+
+        .btn-home:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsif Layar Gawai HP */
+        @media (max-width: 650px) {
+            .activity-card { padding: 25px 20px; }
+            .activity-body { grid-template-columns: 1fr; gap: 20px; }
+            .activity-image-box { height: 180px; }
+        }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Bagian Judul -->
+    <div class="header">
+      <h1>Video Editing Najieb Abdurrahman<br></h1>
+      <div class="underline"></div>
+    </div>
+
+    <!-- Baris 1 -->
+    <div class="card-row">
+      <div class="video-box">
+        <!-- Ganti "video-dentara.mp4" dengan nama file video Anda -->
+        <video controls>
+          <source src="nabung-dini-vs-telat.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video.
+        </video>
+      </div>
+      <div class="text-box">
+        <h2>Css ku berantakan?</h2>
+        
+      </div>
+    </div>
+
+    <!-- Baris 2 -->
+    <div class="card-row">
+      <div class="video-box">
+        <!-- Ganti "video-pemandian.mp4" dengan nama file video Anda -->
+        <video controls>
+          <source src="css.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video.
+        </video>
+      </div>
+      <div class="text-box">
+        <h2>Nabung dini vs telat?</h2>
+      
+      </div>
+    </div>
+  </div>
+   </div> 
+</main>
+
+        
+
+        <!-- Tombol Kembali -->
+        <footer class="activity-footer">
+            <a href="index.html" class="btn-home">
+                <span class="icon">⬅</span> Kembali ke halaman utama
+            </a>
+        </footer>
+
+    </div>
+
+</body>
+</html>

@@ -1,55 +1,463 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Overload - Loading</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Najieb Abdurrahman - Visual Storyteller</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, #fdfbf7 0%, #f5e6d8 100%);
+      color: #1f1a17;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Keyframes Animasi */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    @keyframes spinDiamond {
+      0%, 100% {
+        transform: rotate(45deg) scale(1);
+      }
+      50% {
+        transform: rotate(135deg) scale(1.2);
+      }
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 25px 30px;
+      animation: fadeInDown 0.8s ease forwards;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      text-decoration: none;
+      color: #1f1a17;
+    }
+
+    .logo-diamond {
+      width: 10px;
+      height: 10px;
+      background-color: #c85a32;
+      transform: rotate(45deg);
+      animation: spinDiamond 4s infinite ease-in-out;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #5c534e;
+      font-size: 15px;
+      font-weight: 500;
+      position: relative;
+      padding-bottom: 5px;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background-color: #c85a32;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after,
+    nav a.active::after {
+      width: 100%;
+    }
+
+    nav a:hover, nav a.active {
+      color: #1f1a17;
+      font-weight: 600;
+    }
+
+    /* Dropdown Galeri */
+    .dropdown {
+      position: relative;
+      display: inline-block;
+    }
+
+    .dropdown-content {
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      position: absolute;
+      background-color: #ffffff;
+      min-width: 190px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 8px 0;
+      z-index: 10;
+      top: 100%;
+      left: 0;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-content {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-content a {
+      display: block;
+      padding: 10px 18px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .dropdown-content a::after {
+      display: none;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #fdf6f0;
+      color: #c85a32;
+      padding-left: 22px;
+    }
+
+    .btn-primary {
+      background-color: #c85a32;
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      display: inline-block;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #b04b26;
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(200, 90, 50, 0.25);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1150px;
+      margin: 30px auto 0;
+      padding: 20px 30px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+
+    .hero-text {
+      flex: 1.1;
+    }
+
+    .hero-text h1 {
+      font-size: 52px;
+      line-height: 1.12;
+      font-weight: 800;
+      margin-bottom: 24px;
+      color: #1f1a17;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.2s forwards;
+    }
+
+    .hero-text h1 span {
+      color: #c85a32;
+    }
+
+    .hero-text p {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: #5c534e;
+      margin-bottom: 35px;
+      max-width: 500px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.4s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.6s forwards;
+    }
+
+    .btn-secondary {
+      background-color: #f3e8dd;
+      color: #1f1a17;
+      padding: 12px 24px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14.5px;
+      border: 1px solid #e5d5c5;
+      display: inline-block;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #eadaca;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.06);
+    }
+
+    /* Hero Image Card */
+    .hero-image-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeInUp 0.9s ease 0.5s forwards;
+    }
+
+    .image-card {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 4 / 3.4;
+      background-color: #dcdcdc;
+      border-radius: 20px;
+      border: 6px solid #ffffff;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      position: relative;
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .image-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .image-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: -14px;
+      left: 24px;
+      background-color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1f1a17;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-image-wrapper:hover .badge {
+      transform: translateY(-4px);
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #c85a32;
+      border-radius: 50%;
+    }
+
+    /* Bagian Statistik Tambahan (Sesuai Gambar Baru) */
+    .stats-section {
+      max-width: 1150px;
+      margin: 25px auto 50px;
+      padding: 0 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease 0.8s forwards;
+    }
+
+    .stat-card {
+      background-color: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-6px);
+      background-color: #ffffff;
+      box-shadow: 0 12px 24px rgba(31, 26, 23, 0.06);
+    }
+
+    .stat-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      color: #1f1a17;
+      margin-bottom: 6px;
+    }
+
+    .stat-card p {
+      font-size: 13.5px;
+      color: #6e645f;
+      font-weight: 500;
+    }
+
+    /* Responsif HP & Tablet */
+    @media (max-width: 850px) {
+      header {
+        flex-wrap: wrap;
+        gap: 15px;
+      }
+      .hero {
+        flex-direction: column;
+        text-align: left;
+      }
+      .hero-text h1 {
+        font-size: 38px;
+      }
+      .stats-section {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .stats-section {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-    <!DOCTYPE html>
-<html>
-<head>
-    <title>Audio Otomatis</title>
-    <style>
-        /* Membuat halaman benar-benar kosong dan bersih */
-        body { background: #ffffff; margin: 0; }
-    </style>
-</head>
-<body>
 
-    <!-- Atribut autoplay wajib dipasang -->
-    <audio autoplay loop>
-        <source src="Free-Intro-Template-SnapYT.App.mp3" type="audio/mpeg">
-    </audio>
+  <!-- Navigasi Atas -->
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-diamond"></span>
+      Najieb Abdurrahman
+    </a>
 
-</body>
-</html>
-
-
-    <!-- Container Utama Loading Screen -->
-    <div class="storm-container">
-        <!-- Efek Video/Animasi Latar Belakang Petir Skala Penuh -->
-        <div class="lightning-overlay"></div>
-        <div class="thunder-ambient"></div>
-
-        <!-- Konten Teks & Indikator Pengisian Energi -->
-        <div class="charge-box">
-            <h1 class="storm-title">Najieb_<span>Abdurrahman</span></h1>
-            
-            <div class="energy-section">
-                <!-- Bar Pengisian Energi Listrik -->
-                <div class="energy-bar">
-                    <div class="energy-fill" id="progressFill"></div>
-                    <!-- Efek Percikan Cahaya di Ujung Bar -->
-                    <div class="spark-glow" id="sparkGlow"></div>
-                </div>
-                <p class="status-text">CHARGING ENERGY: <span id="percentage">0%</span></p>
-            </div>
+    <nav>
+      <a href="index.html" class="active">Beranda</a>
+      
+      <div class="dropdown">
+        <a href="foto.html">Galeri ▾</a>
+        <div class="dropdown-content">
+          <a href="video.html">Kegiatan Binbaz (Video)</a>
+          <a href="foto.html">Galeri Foto</a>
         </div>
+      </div>
+
+      <a href="tentang.html">Tentang</a>
+    </nav>
+
+    <a href="email saya.html" class="btn-primary">Hubungi Saya</a>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="hero">
+    <div class="hero-text">
+      <h1>Menangkap <span>cerita jujur</span> lewat bingkai foto dan gerak video.</h1>
+      <p>
+        Halo, saya Najieb Abdurrahman. Saya membantu mengabadikan momen personal, dinamika keseharian kota, dan kehangatan keluarga ke dalam karya visual yang sederhana namun bermakna.
+      </p>
+      
+      <div class="hero-buttons">
+        <a href="galeri.html" class="btn-primary">Jelajahi Galeri ▾</a>
+        <a href="hubungi saya.html" class="btn-secondary">Hubungi Saya</a>
+      </div>
     </div>
 
-    <!-- Menghubungkan ke file JavaScript otomatisasi -->
-    <script src="script.js"></script>
+    <div class="hero-image-wrapper">
+      <div class="image-card">
+        <img src="me.jpg" alt="Najieb Abdurrahman">
+      </div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Visual Storyteller • Cilacap
+      </div>
+    </div>
+  </main>
+
+  <!-- Bagian Statistik / Info 4 Kolom -->
+  <section class="stats-section">
+    <div class="stat-card">
+      <h3>2+ Tahun</h3>
+      <p>Pengalaman Dokumentasi</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>5+ Karya</h3>
+      <p>Proyek Foto &amp; Video</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Cilacap, ID</h3>
+   
+      <p>Basis Domisili &amp; Studio</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Foto &amp; Video</h3>
+      <p>Karya Visual Terpilih</p>
+    </div>
+  </section>
+
 </body>
 </html>
